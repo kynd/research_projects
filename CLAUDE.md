@@ -3,7 +3,8 @@
 An English-only static Astro site that teaches students (upper elementary to junior high school)
 how to run a research project, using real topics as worked examples (first: heat waves).
 Deployed at `www.kynd.info/research_projects/` (base `/research_projects`) by
-`.github/workflows/deploy.yml` on every push to `main`. Built on the template of
+`.github/workflows/deploy.yml` on every push to `main` (requires Settings → Pages → Source:
+GitHub Actions; without it the `configure-pages` step fails). Built on the template of
 [`kynd/ai-discussions`](https://github.com/kynd/ai-discussions) (semantic search, in-prose term
 links) with collapsible sections and a side index like kynd.info/writing. See `README.md`.
 
