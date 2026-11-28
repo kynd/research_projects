@@ -1,0 +1,212 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles');
+  // Public build (astro build) leaves draft pages out entirely; editor mode (astro dev)
+  // builds them so they can be reviewed locally.
+  const visible = import.meta.env.DEV ? articles : articles.filter((a) => !a.data.draft);
+  return visible.map((doc) => ({
+    params: { slug: doc.slug },
+    props: { doc },
+  }));
+}
+
+const editor = import.meta.env.DEV;
+const { doc } = Astro.props;
+const { Content } = await doc.render();
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+
+function splitTitle(title: string): { en: string; ja: string } {
+  const m = title.match(/[぀-鿿＀-￯]/);
+  if (!m || m.index === undefined) return { en: title, ja: '' };
+  const lastSpace = title.lastIndexOf(' ', m.index - 1);
+  if (lastSpace === -1) return { en: title, ja: '' };
+  return { en: title.slice(0, lastSpace).trim(), ja: title.slice(lastSpace + 1).trim() };
+}
+
+const { en: titleEn, ja: titleJa } = splitTitle(doc.data.title);
+
+const fmtDate = (d: Date | undefined) => (d ? d.toISOString().slice(0, 10) : null);
+const updatedStr = fmtDate(doc.data.updated);
+---
+
+<BaseLayout title={doc.data.title}>
+  <div class="article-shell">
+    <article class="prose">
+      <p class="back"><a href={base || '/'}>← All pages</a></p>
+      {editor && doc.data.draft && <div class="draft-banner">✎ Draft — visible only in editor mode, not on the public site.</div>}
+      {editor && doc.data.editorNote && (
+        <aside class="editor-note">
+          <span class="editor-note-label">Editor's note</span>
+          <p>{doc.data.editorNote}</p>
+        </aside>
+      )}
+      <h1 class="page-title">
+        <span class="title-en">{titleEn}</span>
+        {titleJa && <span class="title-ja">{titleJa}</span>}
+      </h1>
+      {updatedStr && <p class="page-meta">Updated {updatedStr}</p>}
+      <div class="fold-controls">
+        <span class="fold-hint">Tap a heading to open it</span>
+        <button type="button" class="fold-all" data-open="1">Open all</button>
+        <button type="button" class="fold-all" data-open="0">Close all</button>
+      </div>
+      <Content />
+    </article>
+  </div>
+</BaseLayout>
+
+<!-- Inline (not bundled), so folding works even if the search model's CDN is slow or blocked. -->
+<script is:inline>
+  (function () {
+    // Open / close every collapsible section at once.
+    document.querySelectorAll('.fold-all').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var open = btn.dataset.open === '1';
+        document.querySelectorAll('.prose details.fold').forEach(function (d) { d.open = open; });
+      });
+    });
+    // A link to #anchor inside a closed section opens the sections around it.
+    function revealHash() {
+      if (!location.hash) return;
+      var t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      var d = t && t.closest('details');
+      while (d) { d.open = true; d = d.parentElement && d.parentElement.closest('details'); }
+      if (t) t.scrollIntoView();
+    }
+    window.addEventListener('hashchange', revealHash);
+    revealHash();
+  })();
+</script>
+
+<style is:global>
+  /* ── Collapsible sections (built by rehypeFoldSections in astro.config.mjs) ── */
+  .fold-controls {
+    display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; align-items: baseline;
+    font-size: 0.75rem; color: var(--fg-muted); margin: 0 0 1.5rem;
+  }
+  .fold-hint { flex: 1 1 auto; }
+  .fold-all {
+    background: none; border: none; padding: 0; cursor: pointer;
+    font: inherit; color: var(--link);
+  }
+  .fold-all:hover { text-decoration: underline; }
+  .prose details.fold-2 { border-top: 1px solid var(--border); }
+  .prose details.fold-2:last-of-type { border-bottom: 1px solid var(--border); }
+  .prose details.fold > summary {
+    list-style: none; cursor: pointer; position: relative; padding-left: 1.6rem;
+  }
+  .prose details.fold > summary::-webkit-details-marker { display: none; }
+  .prose details.fold > summary::before {
+    content: '+'; position: absolute; left: 0; color: var(--fg-muted);
+    font-family: 'Sora', 'Noto Sans JP', sans-serif; font-weight: 300;
+  }
+  .prose details.fold[open] > summary::before { content: '−'; }
+  .prose details.fold-2 > summary { padding-top: 1.1rem; padding-bottom: 1.1rem; }
+  .prose details.fold-2 > summary::before { top: 1.05rem; font-size: 1.35rem; line-height: 1.4; }
+  .prose details.fold > summary h2, .prose details.fold > summary h3 { margin: 0; }
+  .prose details.fold > summary h2 + h2 { margin-top: 0.15rem; }
+  .prose details.fold > summary:hover h2:first-child,
+  .prose details.fold > summary:hover h3:first-child { color: var(--link); }
+  .prose details.fold-2 > .fold-body { padding: 0.25rem 0 1rem 1.6rem; }
+  .prose details.fold-3 { border-left: 1px solid var(--border); margin: 0 0 0.9rem; }
+  .prose details.fold-3 > summary { padding: 0.35rem 0 0.35rem 1.6rem; }
+  .prose details.fold-3 > summary::before { left: 0.6rem; top: 0.3rem; font-size: 1.05rem; line-height: 1.5; }
+  .prose details.fold-3 > .fold-body { padding: 0.6rem 0 0.1rem 1.6rem; }
+  .prose h3 { font-size: 1.02rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.4; }
+  .prose h3 + h3 { font-weight: 500; color: var(--fg-muted); font-size: 0.95rem; }
+  .prose blockquote.note, .prose .note {
+    border: 1px solid var(--border); border-radius: 4px; padding: 0.8rem 1rem; margin: 0 0 1.5rem;
+    font-size: 0.9rem;
+  }
+  .prose .note { background: #fafafa; }
+  .prose .note .note-title { font-weight: 600; margin-bottom: 0.4rem; }
+  .prose .note .note-icon { margin-right: 0.3rem; }
+  .prose .note ul { margin: 0.3rem 0 0; }
+  .prose .note li { margin-bottom: 0.25rem; }
+  .prose .note p { margin-bottom: 0.5rem; }
+  .prose .note p:last-child { margin-bottom: 0; }
+  @media print { .prose details.fold > .fold-body { display: block; } }
+
+  /* One column (like kynd.info/writing); the side index holds navigation. */
+  .article-shell {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 1.5rem 2rem 6rem;
+  }
+
+  .back { font-size: 0.8rem; margin-bottom: 2rem; }
+  .back a { color: var(--fg-muted); }
+  .back a:hover { color: var(--fg); }
+
+  .prose .page-title {
+    font-size: 2.6rem;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin-bottom: 2.5rem;
+  }
+  .prose .page-title .title-en, .prose .page-title .title-ja { display: block; }
+  .prose .page-title .title-ja { margin-top: 0.25em; font-size: 1.25rem; color: var(--fg-muted); }
+  .prose .page-title { margin-bottom: 0.7rem; }
+  .prose .page-meta { font-size: 0.78rem; color: var(--fg-muted); margin-bottom: 2.5rem; }
+
+  .prose h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-top: 2.25rem;
+    margin-bottom: 1rem;
+  }
+  /* Bilingual heading pair: pull the Japanese heading up under the English one */
+  .prose h2 + h2 {
+    margin-top: -0.7rem;
+    font-weight: 500;
+    color: var(--fg-muted);
+  }
+  .prose p { margin-bottom: 1.5rem; }
+  .prose a { color: var(--link); }
+  .prose strong { font-weight: 600; }
+  .prose em { font-style: italic; }
+  .prose ul, .prose ol { padding-left: 1.5rem; margin-bottom: 1.5rem; }
+  .prose li { margin-bottom: 0.5rem; }
+  .prose .resources {
+    margin: -0.5rem 0 1.75rem;
+    padding: 0.7rem 0 0.2rem 0.9rem;
+    border-left: 1px solid var(--border);
+    font-size: 0.8rem;
+    line-height: 1.55;
+    color: var(--fg-muted);
+  }
+  .prose .resources .resources-label {
+    margin: 0 0 0.35rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .prose .resources ul { list-style: none; padding-left: 0; margin: 0 0 0.4rem; }
+  .prose .resources li { margin-bottom: 0.4rem; }
+  .prose .resources .ja { display: block; }
+  .prose sup { font-size: 0.7em; vertical-align: super; line-height: 0; color: var(--fg-muted); }
+
+  /* Footnotes / references */
+  .prose .footnotes {
+    font-size: 0.82rem;
+    color: var(--fg-muted);
+    border-top: 1px solid var(--border);
+    margin-top: 1.75rem;
+    padding-top: 1rem;
+    line-height: 1.6;
+  }
+  .prose .footnotes li { margin-bottom: 0.5rem; }
+  .prose .footnotes a { color: var(--fg-muted); text-decoration: underline; }
+  .prose .footnotes a:hover { color: var(--fg); }
+
+
+  @media (max-width: 600px) {
+    .article-shell { padding: 1rem 1.1rem 5rem; }
+  }
+</style>
