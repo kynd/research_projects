@@ -31,8 +31,8 @@ Pages grow out of a conversation with the user:
   examples, an encouraging tone ("Let's …"). Keep paragraphs short; the user's simplified
   how-to page is the model for length and tone.
 - **Format.** Frontmatter `title`, `created`, `updated` (bump on real content edits), optional
-  `order` (reading order on the homepage and side index, lower first), `topics`, `draft`.
-  The first paragraph is the summary (used on the homepage and in search).
+  `order` (reading order in the side index, lower first), `topics`, `draft`.
+  The first paragraph is the summary (used in search results).
 - **Collapsible structure.** Sections are separated by `---` and start with a `##` heading; steps
   inside them start with `###`. At build time `rehypeFoldSections` (in `astro.config.mjs`) turns
   them into nested collapsible blocks; the summary stays open. Numbered headings (*Step 1*,
@@ -46,7 +46,8 @@ Pages grow out of a conversation with the user:
 - **Tip boxes:** `<aside class="note">` with a `<p class="note-title">` (e.g. ⏰ Check your progress).
 - **Index terms.** Capture new people, events and keywords in `src/data/index-terms.mjs`; they
   feed the in-prose term links (click → semantic search). There are no index pages.
-- **No AI disclaimer box** under article titles; the homepage intro says the pages are AI-written.
+- **No homepage.** The site root redirects to the article with the lowest `order` (the how-to
+  page); the side index and search reach the rest. No AI note or disclaimer anywhere on the site.
 - **Reference docs are not published:** `docs/policy.md`, `docs/style.md`, `docs/changes.md`.
 
 ## Design

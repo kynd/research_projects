@@ -40,11 +40,11 @@ Plain writing must still be correct. When a fact is debated or uncertain, say so
 
 ## Page structure
 
-- **Summary first.** The first paragraph, with no heading, says what the page is about. It is used on the homepage and in search.
+- **Summary first.** The first paragraph, with no heading, says what the page is about. It is used in search results.
 - **Sections.** Separate sections with `---`. Each starts with a `##` heading. Steps inside a section start with `###`. At build time these become collapsible blocks; the summary stays open.
 - **Numbered headings are fine.** *Step 1: Let's set a goal and make a question map*, *Question A: Which kinds of science study heat waves?* — they help a young reader follow along.
 - **Headings say what is inside.** Plain and descriptive: *Compare more than one source*, *A lid of high pressure*. No clever images or label prefixes.
-- **Frontmatter.** `title`, `created`, `updated` (bump on real content edits), optional `order` (reading order, lower first), `topics`, `draft`.
+- **Frontmatter.** `title`, `created`, `updated` (bump on real content edits), optional `order` (reading order in the side index, lower first), `topics`, `draft`.
 
 ---
 

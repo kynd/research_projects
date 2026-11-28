@@ -14,13 +14,13 @@ Each project uses a real topic as a worked example. The first is heat waves. A p
 
 The two pages must agree: the same goal, the same question map, the same people, and the same sources. When one changes, the other is checked and updated.
 
-The site is in English only.
+The site is in English only. It has no homepage: its address opens the how-to page, and the side index lists both pages.
 
 ---
 
 ## How the pages are made
 
-The pages grow out of an ongoing conversation. The user asks for content or gives feedback, often by pasting a revised text. An AI researches on the web, writes or revises the pages, and logs substantial changes in `docs/changes.md`. When the user supplies text, we use it as given. The homepage says that the pages are written by AI; individual articles carry no disclaimer box.
+The pages grow out of an ongoing conversation. The user asks for content or gives feedback, often by pasting a revised text. An AI researches on the web, writes or revises the pages, and logs substantial changes in `docs/changes.md`. When the user supplies text, we use it as given.
 
 Each page is a starting point and a model of the process, not a final or complete account of the topic.
 

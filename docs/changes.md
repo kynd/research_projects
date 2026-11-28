@@ -3,6 +3,10 @@ title: Changes
 intro: A high-level log of substantial changes to the site's content, and the requests that prompted them. Newest first. Small edits — typos and wording — are not listed here.
 ---
 
+## 2026-11-28 — No homepage
+
+Prompted by the user saying the site does not need its homepage. The site address now goes straight to "How to Run a Research Project" (the page with the lowest reading order); the side index and search reach the example report. The homepage's intro, topic chips, and page list were removed, along with the "← All pages" link on articles and the note that the pages are written by AI (the user chose to drop it rather than move it).
+
 ## 2026-11-28 — Docs match the English-only site
 
 Prompted by a request to bring the docs and guidance in line with the actual pages and make them English only. The editorial policy, writing style, change log, and README are now English only. The policy describes this site (a how-to page plus a matching example report, kid-friendly sources, showing the messy parts of research) instead of the essay collection it was copied from; the style guide uses examples from the heat-wave pages and documents the tip boxes and source lists. The index terms lost their Japanese aliases and the terms no longer on any page (Friederike Otto, Geert Jan van Oldenborgh, World Weather Attribution, the 2021 North American heat wave); "Epidemiology" became "Public health research" to match the pages.

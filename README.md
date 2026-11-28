@@ -16,7 +16,8 @@ without it the workflow's build succeeds but the `configure-pages` step fails.
 
 ## Pages
 
-Only the homepage and the articles are published.
+Only the articles are published. There is no homepage: the site root redirects to the first
+article in reading order (`src/pages/index.astro`), and the side index and search reach the rest.
 
 - `src/content/articles/how-to-run-a-research-project.md` — the process in four steps: set a goal
   and make a question map (and research together); answer one question at a time (break it down,
@@ -39,8 +40,8 @@ The two pages are kept consistent: same goal, question map, people, and sources.
 ## Writing an article
 
 Articles are Markdown in `src/content/articles/` with frontmatter `title`, `created`, `updated`,
-optional `order` (reading order, lower first), `topics`, and `draft`. The first paragraph is the
-summary shown on the homepage and in search. See `docs/style.md` for the details.
+optional `order` (reading order in the side index, lower first; the lowest is where the site root goes), `topics`, and `draft`. The first paragraph is the
+summary shown in search results. See `docs/style.md` for the details.
 
 At build time the rehype plugin `rehypeFoldSections` in `astro.config.mjs` turns:
 
@@ -50,8 +51,7 @@ At build time the rehype plugin `rehypeFoldSections` in `astro.config.mjs` turns
 The first block (the summary) always stays open. Article pages have "Open all / Close all".
 
 People, events, and keywords listed in `src/data/index-terms.mjs` are linked automatically in the
-prose; clicking one runs a semantic search. Preset topic chips on the homepage come from
-`src/data/topics.mjs`.
+prose; clicking one runs a semantic search.
 
 ## Layout
 

@@ -5,7 +5,6 @@
 // using the SAME model the browser uses (Xenova/all-MiniLM-L6-v2). Writes:
 //   public/search-index.json  — [{ slug, title, summary, topics, vector }]
 //   public/related.json       — { slug: [{ slug, title, summary, score }] }
-//   public/topics.json        — [{ label, query, vector }]
 //
 // Ranking at runtime is plain cosine similarity over these vectors — no server.
 
@@ -130,18 +129,10 @@ async function main() {
       .slice(0, RELATED_COUNT);
   }
 
-  // Preset topic chips → embed their query text.
-  const { TOPICS } = await import('../src/data/topics.mjs');
-  const topics = [];
-  for (const t of TOPICS) {
-    topics.push({ label: t.label, query: t.query, vector: await vec(t.query) });
-  }
-
   await mkdir(PUBLIC_DIR, { recursive: true });
   await writeFile(join(PUBLIC_DIR, 'search-index.json'), JSON.stringify(articles));
   await writeFile(join(PUBLIC_DIR, 'related.json'), JSON.stringify(related));
-  await writeFile(join(PUBLIC_DIR, 'topics.json'), JSON.stringify(topics));
-  console.log('[build-index] wrote %d articles, %d topics', articles.length, topics.length);
+  console.log('[build-index] wrote %d articles', articles.length);
 }
 
 main().catch((e) => {

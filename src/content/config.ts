@@ -4,7 +4,7 @@ const articles = defineCollection({
   type: 'content',
   schema: z.object({
     title: z.string(),
-    // Optional topic slugs — used to seed/label preset chips. Ranking itself is
+    // Optional topic slugs, stored in the search index. Ranking itself is
     // embedding-based, not tag-based. The article's SUMMARY is its first paragraph
     // (extracted at build time), so there is no summary field to keep in sync.
     topics: z.array(z.string()).optional(),

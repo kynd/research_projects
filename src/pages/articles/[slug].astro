@@ -16,7 +16,6 @@ export async function getStaticPaths() {
 const editor = import.meta.env.DEV;
 const { doc } = Astro.props;
 const { Content } = await doc.render();
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 
 function splitTitle(title: string): { en: string; ja: string } {
@@ -36,7 +35,6 @@ const updatedStr = fmtDate(doc.data.updated);
 <BaseLayout title={doc.data.title}>
   <div class="article-shell">
     <article class="prose">
-      <p class="back"><a href={base || '/'}>← All pages</a></p>
       {editor && doc.data.draft && <div class="draft-banner">✎ Draft — visible only in editor mode, not on the public site.</div>}
       {editor && doc.data.editorNote && (
         <aside class="editor-note">
@@ -138,9 +136,6 @@ const updatedStr = fmtDate(doc.data.updated);
     padding: 1.5rem 2rem 6rem;
   }
 
-  .back { font-size: 0.8rem; margin-bottom: 2rem; }
-  .back a { color: var(--fg-muted); }
-  .back a:hover { color: var(--fg); }
 
   .prose .page-title {
     font-size: 2.6rem;
