@@ -5,13 +5,14 @@ intro: How we write the pages — from the overall voice down to headings, tip b
 
 ## Writing for young readers
 
-The readers are about 10 to 15 years old. The how-to page, simplified by the user to short, direct paragraphs, is the model for length and tone.
+Write for a 5th grader (about 10–11 years old). The site is for upper elementary to junior high school, but if a 5th grader can read a page on their own, older readers can too. The how-to page, simplified by the user to short, direct paragraphs, is the model for length and tone.
 
 - **Everyday words.** Say *check*, not *verify*; *find out*, not *determine*.
 - **Explain new words the first time.** Do it in the same sentence or the next one: "When high air pressure stays in one place, air sinks, gets squeezed, and warms up, a little like air in a bicycle pump."
 - **Short sentences, one idea each.** Start with the subject. Break a long sentence in two rather than joining it with dashes.
 - **Short paragraphs.** Usually two to five sentences, each making one point.
 - **Concrete examples.** A bicycle pump, a black T-shirt in the sun, a parking lot at noon — not abstract ideas.
+- **5th-grade words.** If a 5th grader wouldn't use a word, find a simpler one or explain it. Say *target*, not *objective*; *how far you've come*, not *progress toward completion*.
 - **Numbers with units and a source.** "41.8°C in Isesaki, Japan, in 2025", with the source listed, not "a very high temperature."
 
 ---
@@ -29,6 +30,16 @@ Be friendly without talking down. Readers are curious and capable; we show them 
 The how-to page teaches by doing. Each step shows what we did with the heat-wave project: the question we picked, the sources we found, what they said, and what new questions came up. Then it says how the reader can do the same with their own topic.
 
 Keep the example report consistent with the how-to page: the same goal, the same four big questions, the same people (Peter Stott and Eric Klinenberg), and the same sources.
+
+---
+
+## Answer the heading
+
+If a heading asks a question or promises a reason, answer it right away, in the first sentence or two. Don't circle around it with background first.
+
+For example, *Why you need a goal* must say why: a goal is a clear target. It tells you what "done" looks like, so you can check how far you've come and what is left. Then show it with the example ("Can we explain what a heat wave is? Yes? Then that part is done."). Other reasons, like not getting lost, come after.
+
+A quick test: read only the heading and the first two sentences. Did they answer the heading? If not, rewrite.
 
 ---
 

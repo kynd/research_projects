@@ -18,7 +18,11 @@ Let's look at how it works with a research project about heat waves.
 
 ### Why you need a goal
 
-One topic can lead in many directions. Heat waves, for example, connect to weather, health, cities, and farming. To keep from getting lost, write your goal in one sentence: "I want to explain what a heat wave is, why it happens, why it is dangerous, and who studies it." Your goal can help you decide what to explore now and what to save for later. It's OK to change it as you learn.
+A goal is the target you're aiming for. It tells you what "done" looks like. Without a goal, it's hard to know how far you've come or how much is left.
+
+Write your goal in one sentence. Ours is: "I want to explain what a heat wave is, why it happens, why it is dangerous, and who studies it." Now we can check our progress. Can we explain what a heat wave is? Yes? Then that part is done. Can we explain who studies heat waves? Not yet? Then we know what to work on next.
+
+A goal also keeps you from getting lost. Heat waves connect to weather, health, cities, and farming. Your goal helps you choose what to explore now and what to save for later. It's OK to change your goal as you learn.
 
 ### Let's make a map of big questions
 

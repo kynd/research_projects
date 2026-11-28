@@ -26,9 +26,10 @@ Pages grow out of a conversation with the user:
 ## Rules for pages
 
 - **English only.** No Japanese paragraphs or headings; plain English titles.
-- **Audience.** Readers are about 10–15 years old. Follow "Writing for young readers" in
+- **Audience.** Readers are about 10–15 years old; write so a 5th grader can read it alone. Follow "Writing for young readers" in
   `docs/style.md`: everyday words, new words explained on first use, short sentences, concrete
-  examples, an encouraging tone ("Let's …"). Keep paragraphs short; the user's simplified
+  examples, an encouraging tone ("Let's …"), and answer each heading in its first sentences
+  (see "Answer the heading"). Keep paragraphs short; the user's simplified
   how-to page is the model for length and tone.
 - **Format.** Frontmatter `title`, `created`, `updated` (bump on real content edits), optional
   `order` (reading order in the side index, lower first), `topics`, `draft`.

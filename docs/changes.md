@@ -3,6 +3,10 @@ title: Changes
 intro: A high-level log of substantial changes to the site's content, and the requests that prompted them. Newest first. Small edits — typos and wording — are not listed here.
 ---
 
+## 2026-11-28 — Why you need a goal
+
+Prompted by the user pointing out that "Why you need a goal" did not answer its own question. The section now leads with the reason: a goal is a clear target that shows what "done" looks like, so you can check how much progress you've made, with the heat-wave goal as an example. Not getting lost comes after. The writing guide now says to write for 5th graders and to answer each heading in its first sentences.
+
 ## 2026-11-28 — No homepage
 
 Prompted by the user saying the site does not need its homepage. The site address now goes straight to "How to Run a Research Project" (the page with the lowest reading order); the side index and search reach the example report. The homepage's intro, topic chips, and page list were removed, along with the "← All pages" link on articles and the note that the pages are written by AI (the user chose to drop it rather than move it).
